@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora</title>
+</head>
+<style>
+    body{
+        background: linear-gradient(135deg, #ffadd6 0%, #fad14a 100%);
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin: 0;
+    }
+    .calculadora{
+        background: #ff0080;
+        padding: 20px;
+        border-radius: 16px;
+        box-shadow: 0 6px 20px #da005340;
+        width: 280px;
+        height: 150px;
+    }
+    #pantalla{
+        width: 200px;
+        height: 50% ;
+        font-size: 40px;
+        text-align: right;
+        border: none;
+        border-radius: 8px;
+        margin-bottom: 10px;
+        padding: 10px;
+        background:#ffffff;
+        color: #ff0080;
+    }
+    .Números{
+        display: grid;
+        grid-template-columns: repeat(4.1fr);
+        gap: 10px;
+    
+    }
+    .BOTÓN{
+        padding: 15px;
+        font-size: 18px;
+        border: none;
+        border-radius: 8px;
+        background:#fad14a ;
+        color:#000000;
+        cursor: pointer;
+        transition: 0,2s;
+    }
+    .BOTÓN:hover{
+        background: #ffadd6;
+    }
+    .Símbolo{
+        padding: 15px;
+        font-size: 18px;
+        border: none;
+        border-radius: 8px;
+        background: #ff0080;
+        color:#ffffff;
+        cursor: pointer;
+        transition: 0,2s;
+    }
+    .Símbolo:hover{
+        background: #ffadd6;
+    }
+    
+    #BORRAR{
+        background: #ff0080;
+        padding: 15px;
+        font-size: 25px;
+        border: none;
+        border-radius: 8px;
+        color:#ffffff;
+        cursor: pointer;
+        transition: 0,2s;
+    }
+    #BORRAR:hover{
+        background: #ffadd6;
+    }
+
+    #IGUAL{
+        padding: 15px;
+        font-size: 25px;
+        border: none;
+        border-radius: 8px;
+        background:#ff0080;
+        color:#ffffff;
+        cursor: pointer;
+        transition: 0,2s;
+    }
+    #IGUAL:hover{
+        background: #ffadd6;
+    }
+
+
+</style>
+<body>
+    <div class="calculadora">
+        <input type="text" id="pantalla" disabled>
+    </div>
+
+    <div class="Números">
+        <button class="BOTÓN">1</button>
+        <button class="BOTÓN">4</button>
+        <button class="BOTÓN">7</button>
+        <button class="Símbolo">-</button>
+    </div>
+
+    <div class="Números">
+        <button class="BOTÓN">2</button>
+        <button class="BOTÓN">5</button>
+        <button class="BOTÓN">8</button>
+        <button class="Símbolo">+</button>
+    </div>
+
+    <div class="Números">
+        <button class="BOTÓN">3</button>
+        <button class="BOTÓN">6</button>
+        <button class="BOTÓN">9</button>
+        <button class="Símbolo">,</button>
+    </div>
+    
+    <div class="Números">
+        <button id="BORRAR">AC</button> 
+    </div>
+
+    <div class="Igual">
+        <button id="IGUAL">=</button> 
+    </div>
+
+<script>
+   const pantalla = document.getElementById('pantalla');
+        const botones = document.querySelectorAll('.BOTÓN, .Símbolo');
+        const igual = document.getElementById('IGUAL');
+        const borrar = document.getElementById('BORRAR');
+
+        let operacion = '';
+
+        botones.forEach(boton => {
+            boton.addEventListener('click', () => {
+                const valor = boton.textContent;
+                operacion += valor;
+                pantalla.value = operacion;
+            });
+        });
+
+        igual.addEventListener('click', () => {
+            try {
+                const resultado = eval(operacion);
+                pantalla.value = resultado;
+                operacion = resultado.toString();
+            } catch {
+                pantalla.value = 'Error';
+            }
+        });
+
+        borrar.addEventListener('click', () => {
+            operacion = '';
+            pantalla.value = '';
+        });
+
+
+</script>
+
+
+</body>
+</html>
